@@ -1,40 +1,30 @@
-# LLM Ensemble Affective Tutoring
+# Affect in student and AI tutor dialogues
 
-This repository contains the code and resources for the paper:
+For each dialogue turn, three models supply ranked judgments. The ensemble pools valence, arousal and learning estimates within each model, averages valid model scores and votes on emotion labels. This repository accompanies the ACII 2025 Late Breaking paper.
 
-**"Ensembling Large Language Models to Characterize Affective Dynamics in Student–AI Tutor Dialogues"**
+**Paper**
+*Ensembling Large Language Models to Characterize Affective Dynamics in Student–AI Tutor Dialogues*
+Chenyu Zhang, Sharifa Alghowinem and Cynthia Breazeal · ACII 2025 Late Breaking
 
-_Accepted at ACII 2025 Late Breaking_
+## Follow the analysis
 
-# Pipeline Overview
+[Fusion](acii-2025/fuse_ensemble.py) operates on saved annotations. [Agreement](acii-2025/affect_agreement.py) compares raters, and [temporal analysis](acii-2025/temporal_affect_analysis.py) follows changes within sessions. The public text is masked. Use the read-only check below because running the original fusion script writes to the archived output path.
 
-## Data
+The archived [two-model agreement table](acii-2025/pytutor_chat_messages_with_llm_analysis.affect_agreement_summary.tsv) reports Pearson correlations of 0.620 for valence and 0.192 for arousal. These are historical figures.
 
-For **FERPA compliance**, all original student text has been replaced with masked placeholders.
+The [semester summary](acii-2025/affect_semester_summary.txt) is historical. It reports 4,387 neutral user turns. Replaying saved annotations evaluates the fusion step only. It cannot validate the original model judgments against the hidden dialogues.
 
-## 1. Labeling with LLMs
+## Offline check
 
-- `analyze_VAL_with_llms.py` generates labels and scores using **Claude** and **GPT-4o**.
-- `analyze_VAL_with_gemini.py` generates labels and scores using **Gemini**.  
-  _Note: The prompts used are embedded directly in these scripts._
+```sh
+python3 acii-2025/check_fusion.py
+```
 
-## 2. Ensemble Fusion
+## Reproduction notes
 
-- `fuse_ensemble.py` merges outputs from all models.
-- Produces: **`pytutor_chat_messages_with_ensemble.json`**
+All 16,986 aligned turns matched on the three numeric fields at 1e-9 absolute or relative tolerance. Two emotion labels differ at one-based rows 2,674 and 9,169. The checker exits with status 1 on discrepancies. Both archived files remain intact.
 
-## 3. Affect Analysis
-
-- `pytutor_affect_analysis.py` performs affect analysis over the fused dataset.
-
-## 4. Temporal Dynamics
-
-- `temporal_affect_analysis.py` runs temporal analyses over the grouped dataset.
-
----
-
-**Full Flow:**  
-LLM labeling → ensemble fusion → affect analysis → temporal analysis
+[Paper and citation at the original revision](https://github.com/thechenyuzhang/llm-ensemble-affective-tutoring/blob/5e68562cbe8bdc4fa3cf3ca11f4ff1ad1a1ef2f8/README.md)
 
 ## Citation
 
